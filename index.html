@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Efe Bilal | Endüstri Mühendisliği &amp; Yapay Zeka CV</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 45%, #ecfeff 100%);
+      --bg-card: #ffffff;
+      --primary: #0f172a;
+      --indigo: #4f46e5;
+      --purple: #7c3aed;
+      --cyan: #0891b2;
+      --emerald: #059669;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding: 2rem 1rem 3rem 1rem;
+      min-height: 100vh;
+    }
+
+    .top-bar {
+      max-width: 960px;
+      margin: 0 auto 1rem auto;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    .btn-print {
+      background: linear-gradient(135deg, var(--indigo), var(--purple));
+      color: #ffffff;
+      border: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-print:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.38);
+    }
+
+    .cv-container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border-radius: 20px;
+      box-shadow: 0 20px 45px rgba(30, 27, 75, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      overflow: hidden;
+    }
+
+    /* Renkli Canlı Header */
+    .cv-header {
+      background: linear-gradient(125deg, #1e1b4b 0%, #4338ca 48%, #7c3aed 82%, #0891b2 100%);
+      color: #ffffff;
+      padding: 3rem 3.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.75rem;
+    }
+
+    .header-identity h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.4rem;
+    }
+
+    .header-identity .subtitle {
+      font-size: 1.08rem;
+      color: #e0e7ff;
+      font-weight: 500;
+      margin-bottom: 0.95rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .header-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      background: rgba(15, 23, 42, 0.26);
+      padding: 1.1rem 1.3rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      max-width: 340px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .header-contact a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.2s;
+      word-break: break-word;
+    }
+
+    .header-contact a:hover {
+      opacity: 0.85;
+      text-decoration: underline;
+    }
+
+    .btn-copy {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-copy:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .contact-note {
+      font-size: 0.78rem;
+      color: #c7d2fe;
+      line-height: 1.35;
+    }
+
+    /* Gövde Düzeni */
+    .cv-body {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 2.75rem;
+      padding: 2.75rem 3.25rem;
+    }
+
+    section {
+      margin-bottom: 2.35rem;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+      color: var(--indigo);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      border-bottom: 2px solid #eef2ff;
+      padding-bottom: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--indigo), var(--cyan));
+      display: inline-block;
+    }
+
+    .summary-text {
+      color: var(--text-main);
+      font-size: 0.96rem;
+    }
+
+    /* Sade Eğitim Listesi */
+    .edu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .edu-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--indigo);
+      border-radius: 12px;
+      padding: 0.95rem 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .edu-card:hover {
+      transform: translateX(3px);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.08);
+    }
+
+    .edu-card:nth-child(2) {
+      border-left-color: var(--purple);
+    }
+
+    .edu-card:nth-child(3) {
+      border-left-color: var(--cyan);
+    }
+
+    .edu-card:nth-child(4) {
+      border-left-color: var(--emerald);
+    }
+
+    .edu-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--primary);
+    }
+
+    .edu-date {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--indigo);
+      background: #eef2ff;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    /* Öğrenme Yol Haritası */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .roadmap-box {
+      border-radius: 14px;
+      padding: 1.05rem 1.15rem;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .roadmap-box.current {
+      border-top: 4px solid var(--indigo);
+    }
+
+    .roadmap-box.next {
+      border-top: 4px solid var(--emerald);
+    }
+
+    .roadmap-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+
+    .roadmap-box.current .roadmap-tag {
+      background: #eef2ff;
+      color: #4338ca;
+    }
+
+    .roadmap-box.next .roadmap-tag {
+      background: #ecfdf5;
+      color: #047857;
+    }
+
+    .roadmap-box p {
+      font-size: 0.86rem;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* Akademik Başarı Kutusu */
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .achievement-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 1rem 1.05rem;
+    }
+
+    .achievement-box.tyt {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border-color: #a7f3d0;
+    }
+
+    .achievement-rank {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #b45309;
+      letter-spacing: -0.02em;
+    }
+
+    .achievement-box.tyt .achievement-rank {
+      color: #047857;
+    }
+
+    .achievement-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #78350f;
+      margin-top: 0.15rem;
+      line-height: 1.35;
+    }
+
+    .achievement-box.tyt .achievement-label {
+      color: #065f46;
+    }
+
+    /* Sağ Sütun Etiketler */
+    .skill-group {
+      margin-bottom: 1.3rem;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tag {
+      font-size: 0.81rem;
+      font-weight: 600;
+      padding: 0.34rem 0.7rem;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid #e2e8f0;
+    }
+
+    .tag.indigo {
+      background: #eef2ff;
+      color: #4338ca;
+      border-color: #c7d2fe;
+    }
+
+    .tag.cyan {
+      background: #ecfeff;
+      color: #0e7490;
+      border-color: #a5f3fc;
+    }
+
+    .tag.purple {
+      background: #f5f3ff;
+      color: #6d28d9;
+      border-color: #ddd6fe;
+    }
+
+    .approach-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--cyan);
+      border-radius: 12px;
+      padding: 0.95rem 1.05rem;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .lang-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0.75rem;
+      background: #f8fafc;
+      border-radius: 10px;
+      margin-bottom: 0.55rem;
+      font-size: 0.9rem;
+    }
+
+    .lang-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .lang-level {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald);
+      background: #ecfdf5;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    /* Responsive & Print */
+    @media (max-width: 768px) {
+      .cv-header, .cv-body {
+        padding: 2rem 1.5rem;
+      }
+      .cv-body {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .achievement-grid, .roadmap-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .top-bar, .btn-copy {
+        display: none;
+      }
+      .cv-container {
+        box-shadow: none;
+        border: none;
+        max-width: 100%;
+      }
+      .cv-header, .achievement-box, .tag, .edu-card, .roadmap-box, .approach-box {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <button class="btn-print" onclick="window.print()">
+      PDF Olarak Kaydet / Yazdır
+    </button>
+  </div>
+
+  <main class="cv-container">
+    <!-- Üst Bilgi -->
+    <header class="cv-header">
+      <div class="header-identity">
+        <h1>Efe Bilal</h1>
+        <p class="subtitle">Endüstri Mühendisliği (İngilizce) Öğrencisi | Yapay Zeka &amp; Veri Analizi</p>
+        <div class="hero-badges">
+          <span class="hero-badge">🎓 Endüstri Mühendisliği (İngilizce)</span>
+          <span class="hero-badge">🏆 SAY: 17.694 | TYT: 4.564</span>
+          <span class="hero-badge">🤖 Yapay Zeka &amp; Veri Bilimi</span>
+        </div>
+      </div>
+
+      <div class="header-contact">
+        <span>📍 Ankara, Türkiye</span>
+        <div class="contact-row">
+          <span>✉️ <a href="mailto:bilalefe298@gmail.com">bilalefe298@gmail.com</a></span>
+          <button type="button" class="btn-copy" id="copyEmailBtn" onclick="copyEmail()">Kopyala</button>
+        </div>
+        <span>💻 GitHub: <a href="https://github.com/EfeBilal" target="_blank" rel="noopener">github.com/EfeBilal</a></span>
+        <span class="contact-note">Python ve veri odaklı kod çalışmaları için GitHub profilimi inceleyebilirsiniz.</span>
+        <span>🔗 LinkedIn: <a href="https://www.linkedin.com/in/efe-bilal-42700a44a/" target="_blank" rel="noopener">linkedin.com/in/efe-bilal-42700a44a</a></span>
+      </div>
+    </header>
+
+    <!-- Ana İçerik -->
+    <div class="cv-body">
+      <!-- Sol Sütun -->
+      <div class="main-col">
+        <section>
+          <h2 class="section-title"><span class="section-dot"></span>Hakkımda</h2>
+          <p class="summary-text">
+            Endüstri Mühendisliği disiplininin analitik ve sistem odaklı bakış açısını <strong>yapay zeka</strong> ve <strong>veri analizi</strong> teknolojileriyle birleştirmeyi hedefleyen bir mühendislik öğrencisiyim. Veriden anlamlı içgörüler üretme, karar destek sistemleri geliştirme ve Python tabanlı veri işleme süreçleri üzerine yoğunlaşarak kendimi bu alanda geliştiriyorum.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="section-title"><span class="section-dot"></span>Eğitim</h2>
+          <div class="edu-list">
+            <div class="edu-card">
+              <span class="edu-name">Endüstri Mühendisliği (İngilizce) &amp; İngilizce Hazırlık Programı (Hacettepe Üniversitesi)</span>
+              <span class="edu-date">2026 – Devam Ediyor</span>
+            </div>
+
+            <div class="edu-card">
+              <span class="edu-name">İşletme (Açıköğretim) — Anadolu Üniversitesi</span>
+              <span class="edu-date">2026 – Devam Ediyor</span>
+            </div>
+
+            <div class="edu-card">
+              <span class="edu-name">Dijital Üniversite Platformu — Veri Analitiği &amp; Machine Learning</span>
+              <span class="edu-date">2026 – Devam Ediyor</span>
+            </div>
+
+            <div class="edu-card">
+              <span class="edu-name">Uygulamalı Python Programlama ve Yazılım Geliştirme Eğitimi</span>
+              <span class="edu-date">2026 – Devam Ediyor</span>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="section-title"><span class="section-dot"></span>Öğrenme Yol Haritası</h2>
+          <div class="roadmap-grid">
+            <div class="roadmap-box current">
+              <span class="roadmap-tag">Şu An</span>
+              <p>
+                Python temelleri, modüler kodlama, akademik İngilizce hazırlık ve veri analitiği / yapay zeka ders modüllerinde düzenli ilerleme.
+              </p>
+            </div>
+            <div class="roadmap-box next">
+              <span class="roadmap-tag">Sıradaki Adım</span>
+              <p>
+                Tablosal veri analizi, veri görselleştirme, temel makine öğrenmesi modelleri ve endüstriyel karar problemlerine veri odaklı uygulamalar.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sağ Yan Sütun -->
+      <aside class="side-col">
+        <section>
+          <h2 class="section-title"><span class="section-dot"></span>Akademik Dereceler</h2>
+          <div class="achievement-grid">
+            <div class="achievement-box">
+              <div class="achievement-rank">17.694</div>
+              <div class="achievement-label">YKS Sayısal Türkiye Sıralaması (2026)</div>
+            </div>
+            <div class="achievement-box tyt">
+              <div class="achievement-rank">4.564</div>
+              <div class="achievement-label">YKS TYT Türkiye Sıralaması (2026)</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="section-title"><span class="section-dot"></span>Teknik Yetkinlikler</h2>
+
+          <div class="skill-group">
+            <div class="skill-label">Yapay Zeka &amp; Veri Bilimi</div>
+            <div class="tags">
+              <span class="tag indigo">Python</span>
+              <span class="tag cyan">Veri Analizi</span>
+              <span class="tag purple">Yapay Zeka</span>
+              <span class="tag indigo">Machine Learning</span>
+              <span class="tag cyan">R (Giriş)</span>
+              <span class="tag purple">Algoritmik Düşünme</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-label">Mühendislik &amp; Analitik</div>
+            <div class="tags">
+              <span class="tag">Sistem Analizi</span>
+              <span class="tag">Süreç Optimizasyonu</span>
+              <span class="tag">Veri Odaklı Karar Verme</span>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="section-title"><span class="section-dot"></span>Çalışma Yaklaşımı</h2>
+          <div class="approach-box">
+            Kısa, yüksek odaklı çalışma bloklarıyla ilerleyen; net hedeflerle somut çıktı üretmeyi ve analitik düşünmeyi ön planda tutan düzenli çalışma disiplini.
+          </div>
+        </section>
+
+        <section>
+          <h2 class="section-title"><span class="section-dot"></span>Yabancı Dil</h2>
+          <div class="lang-row">
+            <span><strong>Türkçe</strong></span>
+            <span class="lang-level">Ana Dil</span>
+          </div>
+          <div class="lang-row">
+            <span><strong>İngilizce</strong></span>
+            <span class="lang-level">Akademik Hazırlık</span>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    function copyEmail() {
+      const email = "bilalefe298@gmail.com";
+      const btn = document.getElementById("copyEmailBtn");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => {
+          btn.textContent = "Kopyalandı";
+          setTimeout(() => {
+            btn.textContent = "Kopyala";
+          }, 1800);
+        });
+      } else {
+        const tempInput = document.createElement("input");
+        tempInput.value = email;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        btn.textContent = "Kopyalandı";
+        setTimeout(() => {
+          btn.textContent = "Kopyala";
+        }, 1800);
+      }
+    }
+  </script>
+
+</body>
+</html>
